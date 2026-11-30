@@ -1,11 +1,11 @@
 {
-  "generated": "2026-11-27T01:01:38Z",
+  "generated": "2026-11-30T09:59:31Z",
   "image": "stalwart",
   "tags": {
     "latest-aarch64": {
-      "app_version": "v1.2.1",
+      "app_version": "v1.2.2",
       "arch": "aarch64",
-      "generated": "2026-11-27T00:58:28Z",
+      "generated": "2026-11-30T09:56:43Z",
       "packages": {
         "dotnet": [],
         "freebsd": [
@@ -245,7 +245,14 @@
               "MPL20"
             ],
             "name": "ca_root_nss",
-            "version": "3.132"
+            "version": "3.134"
+          },
+          {
+            "licenses": [
+              "BSD2CLAUSE"
+            ],
+            "name": "dsu",
+            "version": "0.1.1"
           },
           {
             "licenses": [
@@ -338,7 +345,14 @@
               "BSD2CLAUSE"
             ],
             "name": "pkg",
-            "version": "2.9.2"
+            "version": "2.9.3"
+          },
+          {
+            "licenses": [
+              "BSD2CLAUSE"
+            ],
+            "name": "pkg-slim",
+            "version": "0.1.2"
           },
           {
             "licenses": [
@@ -395,7 +409,7 @@
       "source": "upstream",
       "summary": {
         "dotnet": 0,
-        "freebsd": 52,
+        "freebsd": 54,
         "go": 0,
         "java": 0,
         "node": 1,
@@ -403,13 +417,13 @@
         "python": 0,
         "ruby": 0,
         "rust": 0,
-        "total": 53
+        "total": 55
       }
     },
     "pkg-aarch64": {
       "app_version": "1.0.3",
       "arch": "aarch64",
-      "generated": "2026-11-27T00:58:30Z",
+      "generated": "2026-11-30T09:56:47Z",
       "packages": {
         "dotnet": [],
         "freebsd": [
@@ -649,7 +663,14 @@
               "MPL20"
             ],
             "name": "ca_root_nss",
-            "version": "3.132"
+            "version": "3.134"
+          },
+          {
+            "licenses": [
+              "BSD2CLAUSE"
+            ],
+            "name": "dsu",
+            "version": "0.1.1"
           },
           {
             "licenses": [
@@ -742,7 +763,14 @@
               "BSD2CLAUSE"
             ],
             "name": "pkg",
-            "version": "2.9.2"
+            "version": "2.9.3"
+          },
+          {
+            "licenses": [
+              "BSD2CLAUSE"
+            ],
+            "name": "pkg-slim",
+            "version": "0.1.2"
           },
           {
             "licenses": [
@@ -807,7 +835,7 @@
       "source": "pkg",
       "summary": {
         "dotnet": 0,
-        "freebsd": 53,
+        "freebsd": 55,
         "go": 0,
         "java": 0,
         "node": 1,
@@ -815,13 +843,13 @@
         "python": 0,
         "ruby": 0,
         "rust": 0,
-        "total": 54
+        "total": 56
       }
     },
     "pkg-latest-aarch64": {
       "app_version": "1.0.3",
       "arch": "aarch64",
-      "generated": "2026-11-27T00:58:34Z",
+      "generated": "2026-11-30T09:56:51Z",
       "packages": {
         "dotnet": [],
         "freebsd": [
@@ -1061,7 +1089,14 @@
               "MPL20"
             ],
             "name": "ca_root_nss",
-            "version": "3.132"
+            "version": "3.134"
+          },
+          {
+            "licenses": [
+              "BSD2CLAUSE"
+            ],
+            "name": "dsu",
+            "version": "0.1.1"
           },
           {
             "licenses": [
@@ -1154,7 +1189,14 @@
               "BSD2CLAUSE"
             ],
             "name": "pkg",
-            "version": "2.9.2"
+            "version": "2.9.3"
+          },
+          {
+            "licenses": [
+              "BSD2CLAUSE"
+            ],
+            "name": "pkg-slim",
+            "version": "0.1.2"
           },
           {
             "licenses": [
@@ -1219,7 +1261,7 @@
       "source": "pkg",
       "summary": {
         "dotnet": 0,
-        "freebsd": 53,
+        "freebsd": 55,
         "go": 0,
         "java": 0,
         "node": 1,
@@ -1227,7 +1269,7 @@
         "python": 0,
         "ruby": 0,
         "rust": 0,
-        "total": 54
+        "total": 56
       }
     }
   }
