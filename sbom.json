@@ -1,11 +1,11 @@
 {
-  "generated": "2026-11-26T09:23:00Z",
+  "generated": "2026-11-30T09:45:56Z",
   "image": "stalwart",
   "tags": {
     "latest-amd64": {
-      "app_version": "v1.2.1",
+      "app_version": "v1.2.2",
       "arch": "amd64",
-      "generated": "2026-11-26T09:22:09Z",
+      "generated": "2026-11-30T09:45:05Z",
       "packages": {
         "dotnet": [],
         "freebsd": [
@@ -245,7 +245,14 @@
               "MPL20"
             ],
             "name": "ca_root_nss",
-            "version": "3.132"
+            "version": "3.134"
+          },
+          {
+            "licenses": [
+              "BSD2CLAUSE"
+            ],
+            "name": "dsu",
+            "version": "0.1.1"
           },
           {
             "licenses": [
@@ -256,46 +263,10 @@
           },
           {
             "licenses": [
-              "BSD3CLAUSE"
-            ],
-            "name": "googletest",
-            "version": "1.16.0"
-          },
-          {
-            "licenses": [
-              "MIT",
-              "GPLv2+"
-            ],
-            "name": "hwdata",
-            "version": "0.413,1"
-          },
-          {
-            "licenses": [
-              "BSD3CLAUSE"
-            ],
-            "name": "hwloc2",
-            "version": "2.12.1_1"
-          },
-          {
-            "licenses": [
-              "BSD2CLAUSE"
-            ],
-            "name": "indexinfo",
-            "version": "0.3.1_1"
-          },
-          {
-            "licenses": [
               "MIT"
             ],
             "name": "jq",
             "version": "1.8.2"
-          },
-          {
-            "licenses": [
-              "MIT"
-            ],
-            "name": "level-zero",
-            "version": "1.35.0"
           },
           {
             "licenses": [
@@ -304,27 +275,6 @@
             ],
             "name": "liblz4",
             "version": "1.11.1,1"
-          },
-          {
-            "licenses": [
-              "MIT"
-            ],
-            "name": "libpciaccess",
-            "version": "0.19"
-          },
-          {
-            "licenses": [
-              "MIT"
-            ],
-            "name": "libxml2",
-            "version": "2.15.4"
-          },
-          {
-            "licenses": [
-              "APACHE20"
-            ],
-            "name": "onetbb",
-            "version": "2023.2.0"
           },
           {
             "licenses": [
@@ -342,10 +292,10 @@
           },
           {
             "licenses": [
-              "GPLv3"
+              "BSD2CLAUSE"
             ],
-            "name": "readline",
-            "version": "8.3.6"
+            "name": "pkg-slim",
+            "version": "0.1.2"
           },
           {
             "licenses": [
@@ -353,7 +303,7 @@
               "APACHE20"
             ],
             "name": "rocksdb",
-            "version": "11.1.2_1"
+            "version": "11.1.2_2"
           },
           {
             "licenses": [
@@ -380,13 +330,7 @@
         ],
         "go": [],
         "java": [],
-        "node": [
-          {
-            "name": "js",
-            "purl": "",
-            "version": "1.0.0"
-          }
-        ],
+        "node": [],
         "php": [],
         "python": [],
         "ruby": [],
@@ -395,15 +339,15 @@
       "source": "upstream",
       "summary": {
         "dotnet": 0,
-        "freebsd": 52,
+        "freebsd": 45,
         "go": 0,
         "java": 0,
-        "node": 1,
+        "node": 0,
         "php": 0,
         "python": 0,
         "ruby": 0,
         "rust": 0,
-        "total": 53
+        "total": 45
       }
     },
     "pkg-amd64": {
