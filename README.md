@@ -18,14 +18,74 @@ Stalwart Mail Server is an open-source mail server solution with JMAP, IMAP4, PO
 | **Source** | [https://stalw.art/](https://stalw.art/) |
 | **Website** | [https://stalw.art/](https://stalw.art/) |
 
-## Version Tags
-| Tag | Description | Best For |
-| :--- | :--- | :--- |
-| `latest` | **Upstream Binary**. Built from official release. | Most users — recommended. |
-| `pkg` | **FreeBSD Quarterly**. Uses stable, tested packages. | Production stability. |
-| `pkg-latest` | **FreeBSD Latest**. Rolling package updates. | Staying current. |
+### IPv4 / Dual-Stack & Internal Proxy Notes
+
+* **Internal IPv4 Proxy (`ENABLE_V4PROXY`):** Stalwart `v0.16.x` bootstrap mode binds to `[::]:8080` (IPv6). On FreeBSD (where `net.inet6.ip6.v6only=1` by default), accessing `http://127.0.0.1:8080` via IPv4 is refused. The container includes an internal `socat` helper (`stalwart-v4proxy`) enabled by default (`ENABLE_V4PROXY=true`) that bridges IPv4 port 8080 to IPv6 `[::1]:8080`. You can disable the internal proxy by setting `ENABLE_V4PROXY=false`, or enable IPv4-mapping host-wide on FreeBSD by setting `sysctl net.inet6.ip6.v6only=0`.
+* **External IPv4 Reverse Proxy / PROXY Protocol:** If placing Stalwart behind an external IPv4 reverse proxy (Nginx, Traefik, HAProxy) or using PROXY protocol headers, add your proxy's IPv4 address/subnet (e.g. `127.0.0.1/32`) to `proxyTrustedNetworks` under **Settings → Network → Services** in Stalwart to prevent header parsing failures and proxy auto-bans.
+
+### Using PostgreSQL or SQLite instead of RocksDB
+
+These notes are for the `pkg` and `pkg-latest` tags, which seed
+`/config/config.toml`. The `latest` tag runs Stalwart 0.16+, which keeps
+only the datastore in `/config/config.json` and is set up from the web
+admin's bootstrap; see
+[stalw.art/docs/storage](https://stalw.art/docs/storage/) there.
+
+By default `config.toml` stores everything (data, full-text search, blobs,
+and lookups) in RocksDB under `/config/data`. To swap in an external
+PostgreSQL database instead, replace the `[store."rocksdb"]` section and
+point `[storage]` at the new store:
+
+```ini
+[storage]
+data = "postgresql"
+fts = "postgresql"
+blob = "postgresql"
+lookup = "postgresql"
+directory = "internal"
+
+[store."postgresql"]
+type = "postgresql"
+host = "postgres-host"
+port = 5432
+database = "stalwart"
+user = "stalwart"
+password = "changeme"
+pool.max-connections = 10
+
+[directory."internal"]
+type = "internal"
+store = "postgresql"
+```
+
+For SQLite (a single-file database, good for small single-node setups):
+
+```ini
+[storage]
+data = "sqlite"
+fts = "sqlite"
+blob = "sqlite"
+lookup = "sqlite"
+directory = "internal"
+
+[store."sqlite"]
+type = "sqlite"
+path = "/config/stalwart.db"
+pool.max-connections = 10
+
+[directory."internal"]
+type = "internal"
+store = "sqlite"
+```
+
+Edit `/config/config.toml` after the first run seeds it, then restart the
+container. Blob storage can also be split onto a separate store (e.g. keep
+`blob = "rocksdb"` while `data`/`fts`/`lookup` move to PostgreSQL) — see
+[stalw.art/docs/storage](https://stalw.art/docs/storage/) for the full
+per-store breakdown.
 
 ## Prerequisites
+
 Before deploying, ensure your host environment is ready. See the [Quick Start Guide](https://daemonless.io/guides/quick-start) for host setup instructions.
 
 ## Deployment
@@ -131,6 +191,14 @@ Save the files above, then run `appjail-director up`.
 >
 > To avoid exposing ports, just remove the `expose` option in your `appjail-director.yml` or from your command-line arguments.
 
+### Fjord
+
+Install and manage **Stalwart** on FreeBSD with [fjord](https://fjord.daemonless.io):
+
+```bash
+fjord install stalwart
+```
+
 ### Bastille
 
 > [!WARNING]
@@ -187,72 +255,12 @@ Open `http://<server>:25` from another machine (the server's own browser can't u
 | `443` | TCP | HTTPS / JMAP / web admin |
 | `8080` | TCP | HTTP / JMAP / web admin |
 
-### IPv4 / Dual-Stack & Internal Proxy Notes
-
-* **Internal IPv4 Proxy (`ENABLE_V4PROXY`):** Stalwart `v0.16.x` bootstrap mode binds to `[::]:8080` (IPv6). On FreeBSD (where `net.inet6.ip6.v6only=1` by default), accessing `http://127.0.0.1:8080` via IPv4 is refused. The container includes an internal `socat` helper (`stalwart-v4proxy`) enabled by default (`ENABLE_V4PROXY=true`) that bridges IPv4 port 8080 to IPv6 `[::1]:8080`. You can disable the internal proxy by setting `ENABLE_V4PROXY=false`, or enable IPv4-mapping host-wide on FreeBSD by setting `sysctl net.inet6.ip6.v6only=0`.
-* **External IPv4 Reverse Proxy / PROXY Protocol:** If placing Stalwart behind an external IPv4 reverse proxy (Nginx, Traefik, HAProxy) or using PROXY protocol headers, add your proxy's IPv4 address/subnet (e.g. `127.0.0.1/32`) to `proxyTrustedNetworks` under **Settings → Network → Services** in Stalwart to prevent header parsing failures and proxy auto-bans.
-
-### Using PostgreSQL or SQLite instead of RocksDB
-
-These notes are for the `pkg` and `pkg-latest` tags, which seed
-`/config/config.toml`. The `latest` tag runs Stalwart 0.16+, which keeps
-only the datastore in `/config/config.json` and is set up from the web
-admin's bootstrap; see
-[stalw.art/docs/storage](https://stalw.art/docs/storage/) there.
-
-By default `config.toml` stores everything (data, full-text search, blobs,
-and lookups) in RocksDB under `/config/data`. To swap in an external
-PostgreSQL database instead, replace the `[store."rocksdb"]` section and
-point `[storage]` at the new store:
-
-```ini
-[storage]
-data = "postgresql"
-fts = "postgresql"
-blob = "postgresql"
-lookup = "postgresql"
-directory = "internal"
-
-[store."postgresql"]
-type = "postgresql"
-host = "postgres-host"
-port = 5432
-database = "stalwart"
-user = "stalwart"
-password = "changeme"
-pool.max-connections = 10
-
-[directory."internal"]
-type = "internal"
-store = "postgresql"
-```
-
-For SQLite (a single-file database, good for small single-node setups):
-
-```ini
-[storage]
-data = "sqlite"
-fts = "sqlite"
-blob = "sqlite"
-lookup = "sqlite"
-directory = "internal"
-
-[store."sqlite"]
-type = "sqlite"
-path = "/config/stalwart.db"
-pool.max-connections = 10
-
-[directory."internal"]
-type = "internal"
-store = "sqlite"
-```
-
-Edit `/config/config.toml` after the first run seeds it, then restart the
-container. Blob storage can also be split onto a separate store (e.g. keep
-`blob = "rocksdb"` while `data`/`fts`/`lookup` move to PostgreSQL) — see
-[stalw.art/docs/storage](https://stalw.art/docs/storage/) for the full
-per-store breakdown.
-
+## Version Tags
+| Tag | Description | Best For |
+| :--- | :--- | :--- |
+| `latest` | **Upstream Binary**. Built from official release. | Most users — recommended. |
+| `pkg` | **FreeBSD Quarterly**. Uses stable, tested packages. | Production stability. |
+| `pkg-latest` | **FreeBSD Latest**. Rolling package updates. | Staying current. |
 
 **Architectures:** amd64, aarch64
 **User:** `stalwart` (UID/GID via PUID/PGID, defaults to 1000:1000)
