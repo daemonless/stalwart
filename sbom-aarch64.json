@@ -1,11 +1,11 @@
 {
-  "generated": "2026-12-08T11:18:25Z",
+  "generated": "2026-12-10T11:28:45Z",
   "image": "stalwart",
   "tags": {
     "latest-aarch64": {
       "app_version": "v1.2.4",
       "arch": "aarch64",
-      "generated": "2026-12-08T11:15:22Z",
+      "generated": "2026-12-10T11:24:41Z",
       "packages": {
         "dotnet": [],
         "freebsd": [
@@ -303,7 +303,7 @@
               "APACHE20"
             ],
             "name": "rocksdb",
-            "version": "11.1.2_2"
+            "version": "11.13.2"
           },
           {
             "licenses": [
@@ -351,9 +351,9 @@
       }
     },
     "pkg-aarch64": {
-      "app_version": "1.2.0",
+      "app_version": "1.2.2",
       "arch": "aarch64",
-      "generated": "2026-12-08T11:15:25Z",
+      "generated": "2026-12-10T11:24:45Z",
       "packages": {
         "dotnet": [],
         "freebsd": [
@@ -651,7 +651,7 @@
               "APACHE20"
             ],
             "name": "rocksdb",
-            "version": "11.1.2_2"
+            "version": "11.13.2"
           },
           {
             "licenses": [
@@ -673,7 +673,7 @@
               "SELv2"
             ],
             "name": "stalwart",
-            "version": "1.2.0"
+            "version": "1.2.2"
           },
           {
             "licenses": [
@@ -707,9 +707,9 @@
       }
     },
     "pkg-latest-aarch64": {
-      "app_version": "1.2.0",
+      "app_version": "1.2.2",
       "arch": "aarch64",
-      "generated": "2026-12-08T11:15:28Z",
+      "generated": "2026-12-10T11:24:49Z",
       "packages": {
         "dotnet": [],
         "freebsd": [
@@ -1007,7 +1007,7 @@
               "APACHE20"
             ],
             "name": "rocksdb",
-            "version": "11.1.2_2"
+            "version": "11.13.2"
           },
           {
             "licenses": [
@@ -1029,7 +1029,7 @@
               "SELv2"
             ],
             "name": "stalwart",
-            "version": "1.2.0"
+            "version": "1.2.2"
           },
           {
             "licenses": [
