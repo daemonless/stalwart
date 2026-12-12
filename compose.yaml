@@ -80,6 +80,55 @@ x-daemonless:
     [stalw.art/docs/storage](https://stalw.art/docs/storage/) for the full
     per-store breakdown.
 
+    ### Virus Scanning with ClamAV (Milter)
+
+    Pair Stalwart with `ghcr.io/daemonless/clamav:latest` to scan incoming mail
+    at the SMTP `DATA` stage and reject infected messages before they reach a
+    mailbox (requires a few GB of RAM for `clamd` signatures and container DNS
+    on the Compose network):
+
+    1. **Add `clamav` to your `compose.yaml`** (keep `/config` persistent so
+       signatures aren't re-downloaded on restart; do not publish ClamAV ports):
+
+       ```yaml
+       services:
+         clamav:
+           image: ghcr.io/daemonless/clamav:latest
+           container_name: clamav
+           restart: always
+           environment:
+             - PUID=1000
+             - PGID=1000
+             - TZ=UTC
+           volumes:
+             - /containers/clamav:/config
+       ```
+
+       Wait until `podman logs -f clamav` prints `[clamav-milter] starting on port 7357`.
+
+    2. **Ensure IPv4 listeners are bound:** On FreeBSD (`net.inet6.ip6.v6only=1`),
+       add `0.0.0.0:<port>` alongside `[::]:<port>` on each Stalwart listener
+       (SMTP/IMAP/submission) in the web admin and restart Stalwart.
+
+    3. **Add the milter in Stalwart** under **Settings → MTA → Filters → Milters**:
+       - **Hostname:** `clamav` (or the ClamAV container IP)
+       - **Port:** `7357`
+       - **Stages:** `data` only
+       - **Use TLS:** off · **Temp-fail on error:** on (defers mail if ClamAV is down)
+
+       Or via `stalwart-cli`:
+
+       ```bash
+       echo '{"@type":"create","object":"MtaMilter","value":{"clamav":{"hostname":"clamav","port":7357,"stages":{"data":true},"tempFailOnError":true,"useTls":false}}}' |
+         stalwart-cli --url http://your-host:8080 --user admin@your-domain apply --stdin
+       ```
+
+    4. **Test & tune:** Send the [EICAR test string](https://www.eicar.org/download-anti-malware-testfile/)
+       from another host — Stalwart rejects it with `503 5.5.3 Message rejected.`
+       and clean mail receives `X-Virus-Status: Clean`. Tune `OnInfected`
+       (`Reject`), `OnFail` (`Defer`), `AddHeader` (`Replace`), and
+       `MaxFileSize` (`100M`) in `/containers/clamav/clamav-milter.conf`.
+
   docs:
     env:
       TZ: "Timezone for the container"
