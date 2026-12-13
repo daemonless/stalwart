@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-08T10:53:42Z",
+  "generated": "2026-12-13T23:10:42Z",
   "image": "stalwart",
   "tags": {
     "latest-amd64": {
@@ -707,9 +707,9 @@
       }
     },
     "pkg-latest-amd64": {
-      "app_version": "1.2.2",
+      "app_version": "1.2.4",
       "arch": "amd64",
-      "generated": "2026-12-04T11:09:07Z",
+      "generated": "2026-12-13T23:09:30Z",
       "packages": {
         "dotnet": [],
         "freebsd": [
@@ -774,7 +774,7 @@
               "BSD2CLAUSE"
             ],
             "name": "FreeBSD-kerberos-lib",
-            "version": "15.1"
+            "version": "15.1p8"
           },
           {
             "licenses": [
@@ -886,7 +886,7 @@
               "BSD2CLAUSE"
             ],
             "name": "FreeBSD-runtime",
-            "version": "15.1p7"
+            "version": "15.1p8"
           },
           {
             "licenses": [
@@ -907,7 +907,7 @@
               "BSD2CLAUSE"
             ],
             "name": "FreeBSD-utilities",
-            "version": "15.1p4"
+            "version": "15.1p8"
           },
           {
             "licenses": [
@@ -970,7 +970,7 @@
               "MIT"
             ],
             "name": "jq",
-            "version": "1.8.2"
+            "version": "1.8.2_1"
           },
           {
             "licenses": [
@@ -985,7 +985,7 @@
               "BSD2CLAUSE"
             ],
             "name": "oniguruma",
-            "version": "6.9.10"
+            "version": "6.9.10_1"
           },
           {
             "licenses": [
@@ -1007,7 +1007,7 @@
               "APACHE20"
             ],
             "name": "rocksdb",
-            "version": "11.1.2_2"
+            "version": "11.14.0"
           },
           {
             "licenses": [
@@ -1025,11 +1025,11 @@
           },
           {
             "licenses": [
-              "AGPLv3",
-              "SELv2"
+              "AGPL-3.0-only",
+              "LicenseRef-SEL"
             ],
             "name": "stalwart",
-            "version": "1.2.2"
+            "version": "1.2.4"
           },
           {
             "licenses": [
@@ -1037,7 +1037,7 @@
               "GPLv2"
             ],
             "name": "zstd",
-            "version": "1.5.7_3"
+            "version": "1.6.0_1"
           }
         ],
         "go": [],
