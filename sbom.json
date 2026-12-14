@@ -1,11 +1,11 @@
 {
-  "generated": "2026-12-13T23:10:42Z",
+  "generated": "2026-12-14T16:38:22Z",
   "image": "stalwart",
   "tags": {
     "latest-amd64": {
-      "app_version": "v1.2.4",
+      "app_version": "v1.3.0",
       "arch": "amd64",
-      "generated": "2026-12-08T10:52:46Z",
+      "generated": "2026-12-14T16:37:14Z",
       "packages": {
         "dotnet": [],
         "freebsd": [
@@ -245,7 +245,7 @@
               "MPL20"
             ],
             "name": "ca_root_nss",
-            "version": "3.134"
+            "version": "3.135"
           },
           {
             "licenses": [
@@ -303,7 +303,7 @@
               "APACHE20"
             ],
             "name": "rocksdb",
-            "version": "11.1.2_2"
+            "version": "11.14.0"
           },
           {
             "licenses": [
@@ -325,7 +325,7 @@
               "GPLv2"
             ],
             "name": "zstd",
-            "version": "1.5.7_3"
+            "version": "1.6.0_1"
           }
         ],
         "go": [],
