@@ -1,11 +1,11 @@
 {
-  "generated": "2026-12-16T23:13:10Z",
+  "generated": "2026-12-18T18:04:31Z",
   "image": "stalwart",
   "tags": {
     "latest-aarch64": {
       "app_version": "v1.3.1",
       "arch": "aarch64",
-      "generated": "2026-12-16T23:09:46Z",
+      "generated": "2026-12-18T18:00:44Z",
       "packages": {
         "dotnet": [],
         "freebsd": [
@@ -245,7 +245,7 @@
               "MPL20"
             ],
             "name": "ca_root_nss",
-            "version": "3.134"
+            "version": "3.135"
           },
           {
             "licenses": [
@@ -303,7 +303,7 @@
               "APACHE20"
             ],
             "name": "rocksdb",
-            "version": "11.13.2"
+            "version": "11.14.0"
           },
           {
             "licenses": [
@@ -325,7 +325,7 @@
               "GPLv2"
             ],
             "name": "zstd",
-            "version": "1.5.7_3"
+            "version": "1.6.0_1"
           }
         ],
         "go": [],
@@ -351,9 +351,9 @@
       }
     },
     "pkg-aarch64": {
-      "app_version": "1.2.2",
+      "app_version": "1.2.4",
       "arch": "aarch64",
-      "generated": "2026-12-16T23:09:51Z",
+      "generated": "2026-12-18T18:00:49Z",
       "packages": {
         "dotnet": [],
         "freebsd": [
@@ -651,7 +651,7 @@
               "APACHE20"
             ],
             "name": "rocksdb",
-            "version": "11.13.2"
+            "version": "11.14.0"
           },
           {
             "licenses": [
@@ -669,11 +669,11 @@
           },
           {
             "licenses": [
-              "AGPLv3",
-              "SELv2"
+              "AGPL-3.0-only",
+              "LicenseRef-SEL"
             ],
             "name": "stalwart",
-            "version": "1.2.2"
+            "version": "1.2.4"
           },
           {
             "licenses": [
@@ -681,7 +681,7 @@
               "GPLv2"
             ],
             "name": "zstd",
-            "version": "1.5.7_3"
+            "version": "1.6.0_1"
           }
         ],
         "go": [],
@@ -707,9 +707,9 @@
       }
     },
     "pkg-latest-aarch64": {
-      "app_version": "1.2.2",
+      "app_version": "1.2.4",
       "arch": "aarch64",
-      "generated": "2026-12-16T23:09:56Z",
+      "generated": "2026-12-18T18:00:53Z",
       "packages": {
         "dotnet": [],
         "freebsd": [
@@ -1007,7 +1007,7 @@
               "APACHE20"
             ],
             "name": "rocksdb",
-            "version": "11.13.2"
+            "version": "11.14.0"
           },
           {
             "licenses": [
@@ -1025,11 +1025,11 @@
           },
           {
             "licenses": [
-              "AGPLv3",
-              "SELv2"
+              "AGPL-3.0-only",
+              "LicenseRef-SEL"
             ],
             "name": "stalwart",
-            "version": "1.2.2"
+            "version": "1.2.4"
           },
           {
             "licenses": [
@@ -1037,7 +1037,7 @@
               "GPLv2"
             ],
             "name": "zstd",
-            "version": "1.5.7_3"
+            "version": "1.6.0_1"
           }
         ],
         "go": [],
