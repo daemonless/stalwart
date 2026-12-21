@@ -1,11 +1,11 @@
 {
-  "generated": "2026-12-21T18:52:55Z",
+  "generated": "2026-12-21T19:48:14Z",
   "image": "stalwart",
   "tags": {
     "latest-aarch64": {
       "app_version": "v1.3.2",
       "arch": "aarch64",
-      "generated": "2026-12-21T18:49:21Z",
+      "generated": "2026-12-21T19:44:45Z",
       "packages": {
         "dotnet": [],
         "freebsd": [
@@ -353,7 +353,7 @@
     "pkg-aarch64": {
       "app_version": "1.2.4",
       "arch": "aarch64",
-      "generated": "2026-12-21T18:49:26Z",
+      "generated": "2026-12-21T19:44:50Z",
       "packages": {
         "dotnet": [],
         "freebsd": [
@@ -709,7 +709,7 @@
     "pkg-latest-aarch64": {
       "app_version": "1.2.4",
       "arch": "aarch64",
-      "generated": "2026-12-21T18:49:31Z",
+      "generated": "2026-12-21T19:44:55Z",
       "packages": {
         "dotnet": [],
         "freebsd": [
