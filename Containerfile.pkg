@@ -32,12 +32,13 @@ LABEL org.opencontainers.image.title="Stalwart" \
 ENV STALWART_PATH=/config
 
 # Install stalwart (pkg creates the stalwart user/group).
-RUN pkg update && \
+RUN pkg-slim enable && \
+    pkg update && \
     pkg install -y ${PACKAGES} && \
     mkdir -p /app /config && \
     pkg query '%v' ${PKG_NAME} > /app/version && \
     pkg clean -ay && \
-    rm -rf /var/cache/pkg/* /var/db/pkg/repos/*
+    rm -rf /var/cache/pkg/* /var/db/pkg/repos/* /var/db/pkg/repo-*.sqlite
 
 # Copy root filesystem
 COPY root/ /

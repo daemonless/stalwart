@@ -5,10 +5,56 @@
 # --------------------------------------------------------------------------
 
 ARG BASE_VERSION=15.1-latest
+ARG UPSTREAM_URL="https://api.github.com/repos/stalwartlabs/stalwart/releases/latest"
+
+# Builder stage: amd64 downloads the official prebuilt binary; aarch64 builds
+# from source because upstream comments out aarch64-unknown-freebsd in CI.
+FROM ghcr.io/daemonless/base-rcd:${BASE_VERSION} AS builder
+
+ARG FREEBSD_ARCH=amd64
+ARG UPSTREAM_URL
+
+# PIN: Upstream only publishes x86_64-unknown-freebsd binaries (ci.yml comments
+# out aarch64-unknown-freebsd). Build from source on aarch64 with LTO=off so
+# linking fits in 16 GB RAM on army (~15m compile, ~22m total, ~970 MiB swap).
+RUN mkdir -p /out && \
+    VERSION=$(fetch -qo - "${UPSTREAM_URL}" | jq -r '.tag_name') && \
+    test -n "${VERSION}" -a "${VERSION}" != "null" && \
+    case "${FREEBSD_ARCH}" in \
+        aarch64) \
+            echo "Building Stalwart ${VERSION} from source on aarch64 (LTO=off)" && \
+            pkg-slim disable && \
+            pkg update && \
+            pkg install -y rust gmake cmake pkgconf git-lite rust-bindgen-cli llvm rocksdb zstd FreeBSD-toolchain FreeBSD-openssl-dev FreeBSD-set-devel && \
+            mkdir -p /build && \
+            fetch -qo - "https://github.com/stalwartlabs/stalwart/archive/refs/tags/${VERSION}.tar.gz" | \
+                tar xzf - --strip-components=1 -C /build && \
+            cd /build && \
+            LIBCLANG_PATH=$(dirname "$(find /usr/local/llvm*/lib -name 'libclang.so*' -maxdepth 1 2>/dev/null | head -n 1)") && \
+            export LIBCLANG_PATH && \
+            export ROCKSDB_INCLUDE_DIR=/usr/local/include && \
+            export CARGO_PROFILE_RELEASE_LTO=off && \
+            export CARGO_PROFILE_RELEASE_CODEGEN_UNITS=16 && \
+            export CARGO_NET_RETRY=10 && \
+            export CARGO_TARGET_DIR=/tmp/target && \
+            cargo build --release -p stalwart --no-default-features --features "sqlite postgres mysql rocks foundationdb s3 redis keep azure nats enterprise exchange" && \
+            cp /tmp/target/release/stalwart /out/stalwart && \
+            rm -rf /build /tmp/target && \
+            pkg clean -ay && \
+            rm -rf /var/cache/pkg/* /var/db/pkg/repos/* ;; \
+        *) \
+            echo "Installing Stalwart ${VERSION} prebuilt binary (${FREEBSD_ARCH})" && \
+            fetch -qo - "https://github.com/stalwartlabs/stalwart/releases/download/${VERSION}/stalwart-x86_64-unknown-freebsd.tar.gz" | \
+                tar xzf - -C /out ;; \
+    esac && \
+    chmod +x /out/stalwart && \
+    echo "${VERSION}" > /out/version
+
+# Runtime stage
 FROM ghcr.io/daemonless/base-rcd:${BASE_VERSION}
 
 ARG FREEBSD_ARCH=amd64
-ARG UPSTREAM_URL="https://api.github.com/repos/stalwartlabs/stalwart/releases/latest"
+ARG UPSTREAM_URL
 
 # License: dual-licensed AGPL-3.0-only (open core) + Stalwart Enterprise License
 # (SELv1, mirror auto-accept). SPDX label reflects the open core.
@@ -32,18 +78,16 @@ ENV STALWART_PATH=/config
 # 0.16: datastore-only config.json, no listeners in-file -> boots into bootstrap.
 ENV STALWART_CONFIG=/config/config.json
 
-# Install dependencies and download official FreeBSD release binary of Stalwart
-RUN pkg update && \
-    pkg install -y rocksdb ca_root_nss socat && \
+# Install runtime dependencies
+RUN pkg-slim enable && \
+    pkg update && \
+    pkg install -y rocksdb ca_root_nss socat zstd && \
     pkg clean -ay && \
-    rm -rf /var/cache/pkg/* /var/db/pkg/repos/* && \
-    mkdir -p /app /config && \
-    VERSION=$(fetch -qo - "${UPSTREAM_URL}" | jq -r '.tag_name') && \
-    echo "Installing Stalwart ${VERSION}" && \
-    fetch -qo - "https://github.com/stalwartlabs/stalwart/releases/download/${VERSION}/stalwart-x86_64-unknown-freebsd.tar.gz" | \
-    tar xzf - -C /usr/local/bin && \
-    chmod +x /usr/local/bin/stalwart && \
-    echo "${VERSION}" > /app/version
+    rm -rf /var/cache/pkg/* /var/db/pkg/repos/* /var/db/pkg/repo-*.sqlite && \
+    mkdir -p /app /config
+
+COPY --from=builder /out/stalwart /usr/local/bin/stalwart
+COPY --from=builder /out/version /app/version
 
 # Copy root filesystem
 COPY root/ /
