@@ -313,7 +313,7 @@ Open `http://<server>:25` from another machine (the server's own browser can't u
 
 **Architectures:** amd64, aarch64
 **User:** `stalwart` (UID/GID via PUID/PGID, defaults to 1000:1000)
-**Base:** FreeBSD 15.1
+**Base:** FreeBSD 15
 
 ---
 
