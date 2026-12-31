@@ -1,11 +1,11 @@
 {
-  "generated": "2026-12-30T09:58:53Z",
+  "generated": "2026-12-31T19:48:29Z",
   "image": "stalwart",
   "tags": {
     "latest-amd64": {
       "app_version": "v1.4.0",
       "arch": "amd64",
-      "generated": "2026-12-30T09:58:02Z",
+      "generated": "2026-12-31T19:47:46Z",
       "packages": {
         "dotnet": [],
         "freebsd": [
@@ -239,6 +239,13 @@
             ],
             "name": "ca_root_nss",
             "version": "3.135"
+          },
+          {
+            "licenses": [
+              "BSD2CLAUSE"
+            ],
+            "name": "daemonless-tools",
+            "version": "0.1.1"
           },
           {
             "licenses": [
@@ -332,7 +339,7 @@
       "source": "upstream",
       "summary": {
         "dotnet": 0,
-        "freebsd": 44,
+        "freebsd": 45,
         "go": 0,
         "java": 0,
         "node": 0,
@@ -340,13 +347,13 @@
         "python": 0,
         "ruby": 0,
         "rust": 0,
-        "total": 44
+        "total": 45
       }
     },
     "pkg-amd64": {
       "app_version": "1.4.0",
       "arch": "amd64",
-      "generated": "2026-12-30T09:56:38Z",
+      "generated": "2026-12-31T19:47:23Z",
       "packages": {
         "dotnet": [],
         "freebsd": [
@@ -585,6 +592,13 @@
             "licenses": [
               "BSD2CLAUSE"
             ],
+            "name": "daemonless-tools",
+            "version": "0.1.1"
+          },
+          {
+            "licenses": [
+              "BSD2CLAUSE"
+            ],
             "name": "dsu",
             "version": "0.1.1"
           },
@@ -681,7 +695,7 @@
       "source": "pkg",
       "summary": {
         "dotnet": 0,
-        "freebsd": 45,
+        "freebsd": 46,
         "go": 0,
         "java": 0,
         "node": 0,
@@ -689,13 +703,13 @@
         "python": 0,
         "ruby": 0,
         "rust": 0,
-        "total": 45
+        "total": 46
       }
     },
     "pkg-latest-amd64": {
       "app_version": "1.4.0",
       "arch": "amd64",
-      "generated": "2026-12-30T09:57:21Z",
+      "generated": "2026-12-31T19:47:10Z",
       "packages": {
         "dotnet": [],
         "freebsd": [
@@ -934,6 +948,13 @@
             "licenses": [
               "BSD2CLAUSE"
             ],
+            "name": "daemonless-tools",
+            "version": "0.1.1"
+          },
+          {
+            "licenses": [
+              "BSD2CLAUSE"
+            ],
             "name": "dsu",
             "version": "0.1.1"
           },
@@ -1030,7 +1051,7 @@
       "source": "pkg",
       "summary": {
         "dotnet": 0,
-        "freebsd": 45,
+        "freebsd": 46,
         "go": 0,
         "java": 0,
         "node": 0,
@@ -1038,7 +1059,7 @@
         "python": 0,
         "ruby": 0,
         "rust": 0,
-        "total": 45
+        "total": 46
       }
     }
   }
