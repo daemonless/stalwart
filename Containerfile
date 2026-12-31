@@ -17,8 +17,9 @@ ARG UPSTREAM_URL
 # PIN: Upstream only publishes x86_64-unknown-freebsd binaries (ci.yml comments
 # out aarch64-unknown-freebsd). Build from source on aarch64 with LTO=off,
 # opt-level=2, and 2 parallel jobs so rustc fits in 16 GB RAM on army.
-RUN mkdir -p /out && \
-    VERSION=$(fetch -qo - "${UPSTREAM_URL}" | jq -r '.tag_name') && \
+RUN --mount=type=secret,id=github_token \
+    mkdir -p /out && \
+    VERSION=$(daemonless fetch --jq '.tag_name' "${UPSTREAM_URL}") && \
     test -n "${VERSION}" -a "${VERSION}" != "null" && \
     case "${FREEBSD_ARCH}" in \
         aarch64) \
@@ -67,7 +68,7 @@ LABEL org.opencontainers.image.title="Stalwart" \
       org.opencontainers.image.licenses="AGPL-3.0-only" \
       org.opencontainers.image.vendor="daemonless" \
       org.opencontainers.image.authors="daemonless" \
-      io.daemonless.category="Network" \
+      io.daemonless.category="Automation & Comms" \
       io.daemonless.port="8080" \
       io.daemonless.arch="${FREEBSD_ARCH}" \
       io.daemonless.upstream-url="${UPSTREAM_URL}" \
